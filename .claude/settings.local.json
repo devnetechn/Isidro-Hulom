@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost/newsletter/)",
+      "Bash(curl:*)",
+      "Read(//c/xampp/apache/conf/**)",
+      "Bash(icacls:*)",
+      "Read(//c/xampp/htdocs/**)"
+    ]
+  }
+}

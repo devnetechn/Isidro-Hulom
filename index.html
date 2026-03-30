@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IHES Journal — Isidro Hulom Elementary School</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Navbar -->
+    <nav class="navbar" :class="{ 'navbar-scrolled': scrolled }">
+      <div class="container navbar-content">
+        <router-link to="/" class="navbar-brand">
+          <div class="brand-icon">
+            <i class="fas fa-graduation-cap"></i>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">IHES Journal</span>
+            <span class="brand-tagline">Isidro Hulom Elementary School</span>
+          </div>
+        </router-link>
+
+        <button class="nav-toggle" @click="menuOpen = !menuOpen" :class="{ active: menuOpen }">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <ul class="nav-links" :class="{ open: menuOpen }">
+          <li><router-link to="/" @click="menuOpen = false">Home</router-link></li>
+          <li><router-link to="/articles" @click="menuOpen = false">Articles</router-link></li>
+          <li><router-link to="/gallery" @click="menuOpen = false">Gallery</router-link></li>
+          <li><router-link to="/about" @click="menuOpen = false">About</router-link></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Page Content -->
+    <main class="main-content">
+      <router-view v-slot="{ Component }">
+        <transition name="fade" mode="out-in">
+          <component :is="Component" />
+        </transition>
+      </router-view>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <h3><i class="fas fa-graduation-cap"></i> IHES Journal</h3>
+            <p>The official school journal of Isidro Hulom Elementary School. Showcasing the achievements, events, and stories of our school community.</p>
+          </div>
+          <div class="footer-col">
+            <h3>Quick Links</h3>
+            <ul>
+              <li><router-link to="/">Home</router-link></li>
+              <li><router-link to="/articles">Articles</router-link></li>
+              <li><router-link to="/gallery">Gallery</router-link></li>
+              <li><router-link to="/about">About</router-link></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3>Categories</h3>
+            <ul>
+              <li><router-link to="/articles?category=accomplishments">Accomplishments</router-link></li>
+              <li><router-link to="/articles?category=events">Events</router-link></li>
+              <li><router-link to="/articles?category=announcements">Announcements</router-link></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3>Contact Us</h3>
+            <p><i class="fas fa-map-marker-alt"></i> Isidro Hulom, Philippines</p>
+            <p><i class="fas fa-envelope"></i> ihes.journal@school.edu</p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2026 IHES Journal — Isidro Hulom Elementary School. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Vue 3 + Vue Router CDN -->
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+  <script src="https://unpkg.com/vue-router@4/dist/vue-router.global.prod.js"></script>
+
+  <!-- App Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/components/HomePage.js"></script>
+  <script src="js/components/ArticlesList.js"></script>
+  <script src="js/components/ArticleDetail.js"></script>
+  <script src="js/components/AboutPage.js"></script>
+  <script src="js/components/GalleryPage.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
